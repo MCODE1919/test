@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cmp-title { position: absolute; left: 120px; right: 120px; top: 190px; font-size: 80px; font-weight: 900; letter-spacing: -0.03em; text-align: center; }
+    .cmp-col { position: absolute; top: 380px; width: 400px; }
+    #cmp-left { left: 120px; }
+    #cmp-right { left: 560px; }
+    .cmp-lbl { font-size: 34px; font-weight: 900; text-align: center; margin-bottom: 20px; letter-spacing: 0.04em; }
+    #cmp-left .cmp-lbl { color: var(--muted); }
+    #cmp-right .cmp-lbl { color: var(--orange); }
+    .mini { position: relative; height: 480px; background: var(--card); border-radius: 22px; border: 3px solid var(--grey); overflow: hidden; }
+    #cmp-right .mini { border-color: var(--orange); box-shadow: 0 20px 50px rgba(232, 97, 44, 0.18); }
+    .mbar { height: 34px; background: #f1ece6; }
+    .m { position: absolute; border-radius: 8px; background: var(--grey); }
+    .m.ink { background: var(--ink); }
+    .m.soft { background: var(--orange-soft); }
+    .m.org { background: var(--orange); }
+    #cmp-bottom { position: absolute; left: 120px; right: 120px; top: 1010px; font-size: 64px; font-weight: 900; text-align: center; letter-spacing: -0.02em; line-height: 1.15; }
+    #cmp-bottom span { color: var(--orange); }
+  </style>
+  <div id="root" data-composition-id="compare" data-width="1080" data-height="1350">
+    <h2 id="cmp-title" class="clip" data-start="0" data-duration="3">Bezanya?</h2>
+    <div id="cmp-left" class="cmp-col clip" data-start="0" data-duration="3">
+      <div class="cmp-lbl">LEMAH</div>
+      <div class="mini">
+        <div class="mbar"></div>
+        <div class="m" style="left:110px;top:80px;width:180px;height:120px"></div>
+        <div class="m" style="left:80px;top:230px;width:240px;height:18px"></div>
+        <div class="m" style="left:110px;top:262px;width:180px;height:14px"></div>
+        <div class="m" style="left:150px;top:320px;width:100px;height:34px;border-radius:999px;background:var(--grey-dark)"></div>
+      </div>
+    </div>
+    <div id="cmp-right" class="cmp-col clip" data-start="0" data-duration="3">
+      <div class="cmp-lbl">KUAT</div>
+      <div class="mini">
+        <div class="mbar"></div>
+        <div class="m soft" style="left:16px;top:52px;width:170px;height:110px"></div>
+        <div class="m ink" style="left:200px;top:60px;width:180px;height:18px"></div>
+        <div class="m ink" style="left:200px;top:86px;width:140px;height:18px"></div>
+        <div class="m org" style="left:200px;top:124px;width:120px;height:30px;border-radius:999px"></div>
+        <div class="m soft" style="left:16px;top:184px;width:80px;height:40px"></div>
+        <div class="m ink" style="left:110px;top:192px;width:140px;height:12px"></div>
+        <div class="m ink" style="left:150px;top:244px;width:140px;height:12px"></div>
+        <div class="m soft" style="left:300px;top:236px;width:80px;height:40px"></div>
+        <div class="m soft" style="left:16px;top:300px;width:180px;height:160px"></div>
+        <div class="m" style="left:206px;top:300px;width:84px;height:75px"></div>
+        <div class="m org" style="left:298px;top:300px;width:82px;height:75px"></div>
+        <div class="m soft" style="left:206px;top:385px;width:174px;height:75px"></div>
+      </div>
+    </div>
+    <p id="cmp-bottom" class="clip" data-start="1.1" data-duration="1.9">Cuma <span>istilah.</span></p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cmp-title", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0)
+      .fromTo("#cmp-left", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.1)
+      .fromTo("#cmp-right", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.2)
+      .fromTo("#cmp-left .mini", { opacity: 1 }, { opacity: 0.45, duration: 0.3 }, 0.9)
+      .fromTo("#cmp-right .mini", { scale: 1 }, { scale: 1.05, duration: 0.3, ease: "back.out(2)" }, 0.9)
+      .fromTo("#cmp-bottom", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 1.1)
+      .to("#cmp-title, #cmp-left, #cmp-right, #cmp-bottom", { opacity: 0, duration: 0.25, ease: "power2.in" }, 2.7);
+    window.__timelines["compare"] = tl;
+  </script>
+</template>

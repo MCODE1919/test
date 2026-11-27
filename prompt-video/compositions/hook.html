@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 120px; }
+    #hook-kicker { font-size: 34px; font-weight: 700; color: var(--orange); letter-spacing: 0.08em; margin-bottom: 36px; }
+    #hook-title { font-size: 104px; font-weight: 900; line-height: 1.02; letter-spacing: -0.035em; }
+    #hook-title em { font-style: normal; color: var(--orange); position: relative; }
+    #hook-sub { margin-top: 56px; font-size: 44px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+    #hook-sub span { color: var(--orange); }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1350">
+    <div id="hook-kicker" class="clip" data-start="0" data-duration="3.5">VIBE CODING 101</div>
+    <h1 id="hook-title" class="clip" data-start="0" data-duration="3.5">Website AI kau nampak <em>biasa?</em></h1>
+    <p id="hook-sub" class="clip" data-start="0" data-duration="3.5">Bukan salah AI.<br /><span>Salah prompt.</span></p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-title em", { scale: 1 }, { scale: 1.08, duration: 0.25, ease: "back.out(3)", transformOrigin: "left center" }, 0.5)
+      .fromTo("#hook-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.3)
+      .to("#hook-title, #hook-kicker, #hook-sub", { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 3.1);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
