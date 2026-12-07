@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Industri Berubah — m-codestudio</title>
+<style>
+  :root{--ink:#F2F5FC;--mute:#93A2C6;--blue:#2F6BFF;--cyan:#3FD5FF;--purple:#A855F7;--silver:#D9DEE8;
+        --red:#FF4D5E;--gold:#F5B942;--green:#22E39B;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#040817}
+  body{font-family:"Inter",sans-serif;color:var(--ink)}
+  #stage{position:absolute;inset:0;overflow:hidden;
+    background:radial-gradient(900px 700px at 85% 8%,rgba(80,60,200,.35),transparent 65%),
+               radial-gradient(1000px 900px at 10% 95%,rgba(20,60,200,.30),transparent 60%),
+               linear-gradient(180deg,#040817 0%,#081236 55%,#050A22 100%)}
+  #sky{position:absolute;inset:0}
+  /* header */
+  #brandRow{position:absolute;top:184px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px}
+  #brandRow img{width:54px;height:54px;border-radius:50%;box-shadow:0 0 18px rgba(168,85,247,.55)}
+  #brandRow span{font-size:26px;font-weight:700;letter-spacing:.04em;color:#E7ECF8}
+  #heads{position:absolute;top:262px;left:60px;right:60px;height:190px}
+  .hd{position:absolute;inset:0;text-align:center;opacity:0}
+  .kick{display:inline-block;font-size:22px;font-weight:700;letter-spacing:.18em;padding:7px 16px;border-radius:8px;margin-bottom:14px}
+  .hl{font-family:"Inter Display","Inter",sans-serif;font-size:60px;font-weight:800;line-height:1.08;letter-spacing:-.025em}
+  .hl em{font-style:normal;background:linear-gradient(90deg,#8FB6FF,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* viewport */
+  #vp{position:absolute;left:54px;top:478px;width:972px;height:830px;border-radius:32px;overflow:hidden;
+      background:linear-gradient(180deg,rgba(18,30,80,.55),rgba(8,14,40,.75));border:1.5px solid rgba(140,160,255,.22);
+      box-shadow:0 0 0 1px rgba(0,0,0,.3),0 40px 100px rgba(0,0,0,.5),inset 0 0 120px rgba(60,80,255,.08)}
+  #world{position:absolute;left:0;top:0;transform-origin:0 0}
+  #redFlash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,40,60,.0),rgba(255,40,60,.35));opacity:0}
+  #hud{position:absolute;right:24px;top:22px;width:300px;padding:16px 20px;border-radius:18px;text-align:right;
+       background:rgba(6,12,36,.72);border:1px solid rgba(140,160,255,.25)}
+  #hudK{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+  #hudV{font-family:"Inter Display","Inter",sans-serif;font-size:64px;font-weight:800;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+  #hudBar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin-top:10px;overflow:hidden}
+  #hudFill{height:100%;width:0;border-radius:6px}
+  #phaseChip{position:absolute;left:24px;top:22px;font-size:17px;font-weight:700;letter-spacing:.14em;padding:9px 14px;border-radius:10px;
+       background:rgba(6,12,36,.72);border:1px solid rgba(140,160,255,.25)}
+  #alert{position:absolute;left:50%;top:236px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;opacity:0;
+       padding:18px 30px;border-radius:16px;background:rgba(60,6,16,.85);border:2px solid var(--red);
+       box-shadow:0 0 40px rgba(255,77,94,.5);white-space:nowrap}
+  #alert b{font-size:40px;letter-spacing:.08em;color:#fff}
+  #alert small{display:block;font-size:19px;color:#FFB3BB;letter-spacing:.06em;margin-top:2px}
+  /* outro */
+  #outro{position:absolute;inset:0;pointer-events:none}
+  #ring{position:absolute;left:0;top:0}
+  #logoWrap{position:absolute;width:420px;height:420px;border-radius:50%;overflow:hidden;opacity:0;
+       box-shadow:0 0 80px rgba(168,85,247,.65),0 0 30px rgba(63,213,255,.35)}
+  #logoWrap img{width:110%;height:110%;margin:-5%}
+  #oText{position:absolute;left:60px;right:60px;top:860px;text-align:center}
+  #oa{font-size:36px;color:#B8C5E3;opacity:0}
+  #ob{font-family:"Inter Display","Inter",sans-serif;font-size:66px;font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-top:16px;opacity:0}
+  #ob em{font-style:normal;background:linear-gradient(90deg,#8FB6FF,var(--cyan) 60%,#C79BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #oc{margin-top:46px;opacity:0}
+  #oc .nm{font-size:52px;font-weight:800;letter-spacing:-.01em}
+  #oc .tl{font-size:21px;letter-spacing:.16em;color:var(--mute);margin-top:6px}
+  #cta{display:inline-flex;align-items:center;gap:14px;margin-top:40px;padding:20px 38px;border-radius:999px;font-size:32px;font-weight:700;opacity:0;
+       background:linear-gradient(90deg,var(--blue),#7C4DFF);box-shadow:0 12px 40px rgba(80,90,255,.45)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sky" width="1080" height="1920"></svg>
+
+  <div id="brandRow"><img src="assets/logo.jpg" alt=""><span>m-codestudio</span></div>
+  <div id="heads"></div>
+
+  <div id="vp">
+    <svg id="world" width="2700" height="1700"></svg>
+    <div id="redFlash"></div>
+    <div id="phaseChip">ASAS DIGITAL</div>
+    <div id="hud"><div id="hudK">INDEKS KEMATANGAN<br>TEKNOLOGI</div><div id="hudV">0</div><div id="hudBar"><div id="hudFill"></div></div></div>
+    <div id="alert"><svg width="46" height="42" viewBox="0 0 46 42"><path d="M23 3 L44 39 H2 Z" fill="#FF4D5E"/><rect x="21" y="14" width="4" height="13" rx="2" fill="#fff"/><circle cx="23" cy="32" r="2.6" fill="#fff"/></svg>
+      <div><b>DISRUPSI AI</b><small>CARA INDUSTRI BEKERJA TELAH BERUBAH</small></div></div>
+  </div>
+
+  <div id="outro">
+    <svg id="ring" width="1080" height="1920"></svg>
+    <div id="logoWrap"><img src="assets/logo.jpg" alt=""></div>
+    <div id="oText">
+      <div id="oa">Industri akan terus berubah.</div>
+      <div id="ob">Kami pastikan perniagaan anda <em>sentiasa di hadapan.</em></div>
+      <div id="oc"><div class="nm">m-codestudio</div><div class="tl">SISTEM DIGITAL · CLOUD · AI ENGINEERING</div></div>
+      <div id="cta">Hubungi kami hari ini <svg width="28" height="28" viewBox="0 0 28 28"><path d="M6 14h15M15 7l7 7-7 7" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ========== helpers ========== */
+const NS='http://www.w3.org/2000/svg';
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), prog=(t,a,b)=>cl((t-a)/(b-a)), lerp=(a,b,t)=>a+(b-a)*t;
+const eOut=x=>1-Math.pow(1-x,3), eIn=x=>x*x*x, eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.8,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+let seed=12345; const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};
+const $=id=>document.getElementById(id);
+
+/* ========== header lines ========== */
+const HEADS=[
+  {a:0,   b:5.6, k:'PERSPEKTIF INDUSTRI', c:'#8FB6FF', h:'Industri berubah.<br><em>Kami berubah lebih awal.</em>'},
+  {a:5.6, b:16.2,k:'FASA 1 · ASAS DIGITAL', c:'#5B8CFF', h:'Kami bermula dengan membina <em>asas digital</em> perniagaan.'},
+  {a:16.2,b:25.0,k:'FASA 2 · SKALA & CLOUD', c:'#A78BFA', h:'Kemudian, sistem dibawa ke <em>skala cloud</em>.'},
+  {a:25.0,b:27.6,k:'PUNCAK ERA DIGITAL', c:'#F5B942', h:'Semuanya nampak lengkap…'},
+  {a:27.6,b:30.6,k:'DISRUPSI AI', c:'#FF4D5E', h:'Sehingga AI mengubah segalanya.'},
+  {a:30.6,b:33.4,k:'REALITI BAHARU', c:'#FF4D5E', h:'Kod boleh dijana.<br>Kualiti tidak.'},
+  {a:33.4,b:46.6,k:'FASA 3 · AI ENGINEERING', c:'#3FD5FF', h:'Kami membina semula kepakaran untuk <em>era AI</em>.'},
+  {a:46.6,b:49.4,k:'PUNCAK BAHARU', c:'#22E39B', h:'AI yang terkawal, selamat &amp; <em>memberi hasil</em>.'},
+];
+HEADS.forEach((h,i)=>{const d=document.createElement('div');d.className='hd';d.id='hd'+i;
+  d.innerHTML=`<div class="kick" style="color:${h.c};background:${h.c}22;border:1px solid ${h.c}88">${h.k}</div><div class="hl">${h.h}</div>`;$('heads').appendChild(d);});
+
+/* ========== sky sparkles ========== */
+const sky=$('sky'); const stars=[];
+for(let i=0;i<150;i++){stars.push({x:rnd()*1080,y:rnd()*1920,r:.6+rnd()*1.8,p:rnd()*6.28,s:.4+rnd()*1.2,v:4+rnd()*10,
+  el:mk('circle',{r:1,fill:rnd()<.3?'#B98CFF':'#7FD8FF'},sky)});}
+
+/* ========== world ========== */
+const W=$('world'); const defs=mk('defs',{},W);
+const lg=mk('linearGradient',{id:'lg',gradientUnits:'userSpaceOnUse',x1:120,y1:0,x2:2450,y2:0},defs);
+[['0','#2F6BFF'],['.26','#7C5CFF'],['.44','#F5B942'],['.53','#FF4D5E'],['.62','#3FD5FF'],['1','#22E39B']].forEach(([o,c])=>mk('stop',{offset:o,'stop-color':c},lg));
+const ag=mk('linearGradient',{id:'ag',x1:0,y1:0,x2:0,y2:1},defs);
+mk('stop',{offset:0,'stop-color':'#5A7BFF','stop-opacity':.22},ag);mk('stop',{offset:1,'stop-color':'#5A7BFF','stop-opacity':0},ag);
+const gf=mk('filter',{id:'gl',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);
+mk('feGaussianBlur',{stdDeviation:10,result:'b'},gf);const fm=mk('feMerge',{},gf);mk('feMergeNode',{in:'b'},fm);mk('feMergeNode',{in:'SourceGraphic'},fm);
+
+const BASE=1460, TOPY=150;
+const grid=mk('g',{},W);
+for(let y=TOPY;y<=BASE;y+=131){mk('line',{x1:60,x2:2620,y1:y,y2:y,stroke:'rgba(140,165,255,.10)','stroke-width':2},grid);}
+for(let x=120;x<=2620;x+=200){mk('line',{x1:x,x2:x,y1:60,y2:BASE,stroke:'rgba(140,165,255,.06)','stroke-width':2},grid);}
+mk('line',{x1:60,x2:2640,y1:BASE,y2:BASE,stroke:'rgba(190,205,255,.55)','stroke-width':3},grid);
+const ZONES=[['ASAS DIGITAL',120,700],['SKALA & CLOUD',700,1150],['DISRUPSI AI',1150,1560],['AI ENGINEERING',1560,2560]];
+const zoneEls=ZONES.map(([n,a,b])=>{const g=mk('g',{},W);mk('line',{x1:a+12,x2:b-12,y1:BASE+34,y2:BASE+34,stroke:'rgba(190,205,255,.25)','stroke-width':3,'stroke-linecap':'round'},g);
+  const t=mk('text',{x:(a+b)/2,y:BASE+88,'text-anchor':'middle','font-size':34,'font-weight':800,'letter-spacing':4,fill:'#5D6C94'},g);t.textContent=n;return {g,t};});
+
+// curve
+const SEGS=[[[120,1420],[600,1420],[760,436],[1150,436]],[[1150,436],[1330,436],[1330,1190],[1520,1190]],[[1520,1190],[1760,1190],[1700,150],[2450,150]]];
+const bez=(p,t)=>{const m=1-t;return [0,1].map(k=>m*m*m*p[0][k]+3*m*m*t*p[1][k]+3*m*t*t*p[2][k]+t*t*t*p[3][k]);};
+const pts=[],segIdx=[];SEGS.forEach((s,si)=>{segIdx.push(pts.length);for(let i=si?1:0;i<=600;i++)pts.push(bez(s,i/600));});segIdx.push(pts.length-1);
+const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+const TOTAL=cum[cum.length-1]; const SL=[0,1,2].map(k=>[cum[segIdx[k]],cum[segIdx[k+1]]]);
+const ptAt=L=>{L=cl(L,0,TOTAL);let lo=0,hi=cum.length-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<L)lo=m+1;else hi=m;}
+  if(lo===0)return pts[0];const f=(L-cum[lo-1])/((cum[lo]-cum[lo-1])||1);return [lerp(pts[lo-1][0],pts[lo][0],f),lerp(pts[lo-1][1],pts[lo][1],f)];};
+const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+const area=mk('path',{d:d+`L2450 ${BASE}L120 ${BASE}Z`,fill:'url(#ag)'},W);
+const acp=mk('clipPath',{id:'acp'},defs);const acr=mk('rect',{x:0,y:0,width:0,height:1700},acp);area.setAttribute('clip-path','url(#acp)');
+const lineGlow=mk('path',{d,fill:'none',stroke:'url(#lg)','stroke-width':22,'stroke-linecap':'round',opacity:.45,filter:'url(#gl)'},W);
+const line=mk('path',{d,fill:'none',stroke:'url(#lg)','stroke-width':9,'stroke-linecap':'round'},W);
+[line,lineGlow].forEach(p=>p.setAttribute('stroke-dasharray',`${TOTAL} ${TOTAL}`));
+
+// milestones
+const MS=[
+ ['Sistem Web','Portal & sistem dalaman',0,.10,7.0],
+ ['Pangkalan Data','Data tersusun & selamat',0,.21,9.4],
+ ['Aplikasi Mudah Alih','iOS & Android',0,.32,11.8],
+ ['E-Dagang','Jualan dalam talian',0,.43,14.2],
+ ['Integrasi API','Sistem saling berhubung',0,.55,16.8],
+ ['Cloud','Infrastruktur boleh skala',0,.67,18.8],
+ ['DevOps & CI/CD','Pelancaran pantas & stabil',0,.79,20.8],
+ ['Keselamatan Siber','Perlindungan menyeluruh',0,.90,22.8],
+ ['Integrasi AI','AI dalam sistem sedia ada',2,.18,35.2],
+ ['RAG & Data Syarikat','AI yang faham data anda',2,.36,37.6],
+ ['Ejen AI','Tugasan dibuat secara autonomi',2,.54,40.0],
+ ['Automasi Proses','Operasi lebih cekap',2,.74,42.4],
+ ['Harness Engineering','AI terkawal & boleh dipercayai',2,1.0,44.8],
+];
+const PEAK_T=25.0, COL_S=28.3, COL_E=29.6, REB=33.4;
+const col=i=>i<4?'#5B8CFF':i<8?'#A78BFA':i<12?'#3FD5FF':'#F5B942';
+const msLayer=mk('g',{},W), cardLayer=mk('g',{},W);
+const msEls=MS.map((m,i)=>{
+  const L=lerp(SL[m[2]][0],SL[m[2]][1],m[3]); m.L=L; const [x,y]=ptAt(L); m.x=x;m.y=y;
+  const g=mk('g',{transform:`translate(${x} ${y})`},msLayer);
+  const ring=mk('circle',{r:14,fill:'none',stroke:col(i),'stroke-width':4},g);
+  const dot=mk('circle',{r:14,fill:col(i)},g);
+  // card
+  const left = false; const cw=440,ch=112; const cx= left? -cw-46 : 46; const cy=-ch/2;
+  const cg=mk('g',{},cardLayer); const inner=mk('g',{},cg);
+  mk('line',{x1:left?-46:0,x2:left?0:46,y1:0,y2:0,stroke:col(i),'stroke-width':3,opacity:.8},inner);
+  mk('rect',{x:cx,y:cy,width:cw,height:ch,rx:20,fill:'rgba(8,14,40,.92)',stroke:col(i),'stroke-opacity':.7,'stroke-width':2},inner);
+  mk('rect',{x:cx,y:cy+18,width:6,height:ch-36,rx:3,fill:col(i)},inner);
+  const ck=mk('g',{transform:`translate(${cx+52} 0)`},inner);
+  const ckc=mk('circle',{r:22,fill:col(i)},ck);
+  const ckp=mk('path',{d:'M-9 1 L-3 7 L10 -7',fill:'none',stroke:'#071030','stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':30,'stroke-dashoffset':30},ck);
+  const t1=mk('text',{x:cx+90,y:-4,'font-size':33,'font-weight':800,fill:'#F2F5FC'},inner);t1.textContent=m[0];
+  const t2=mk('text',{x:cx+90,y:30,'font-size':22,'font-weight':500,fill:'#9AA8CC'},inner);t2.textContent=m[1];
+  return {g,ring,dot,cg,inner,ck,ckp,left,x,y};
+});
+// peak marker
+const [PKX,PKY]=ptAt(SL[0][1]);
+const peakG=mk('g',{transform:`translate(${PKX} ${PKY})`},W);
+const pkH1=mk('circle',{r:20,fill:'none',stroke:'#F5B942','stroke-width':4},peakG),pkH2=mk('circle',{r:20,fill:'none',stroke:'#F5B942','stroke-width':3},peakG);
+const pkD=mk('circle',{r:20,fill:'#F5B942'},peakG);
+// dip label
+const [DPX,DPY]=ptAt(SL[1][1]);
+const dipG=mk('g',{transform:`translate(${DPX} ${DPY})`},W);
+mk('rect',{x:-150,y:50,width:300,height:64,rx:14,fill:'rgba(60,6,16,.9)',stroke:'#FF4D5E','stroke-width':2},dipG);
+const dpt=mk('text',{x:0,y:93,'text-anchor':'middle','font-size':28,'font-weight':800,'letter-spacing':3,fill:'#FF8A96'},dipG);dpt.textContent='TITIK KRITIKAL';
+// particles
+const parts=[];const pg=mk('g',{},W);
+for(let i=0;i<320;i++){const b=REB+i*0.04; parts.push({b,a:rnd()*6.283,v:30+rnd()*90,r:2+rnd()*4,c:rnd()<.5?'#3FD5FF':'#22E39B',el:mk('circle',{r:0,fill:'#3FD5FF'},pg)});}
+parts.forEach(p=>p.el.setAttribute('fill',p.c));
+// flag
+const [FX,FY]=ptAt(TOTAL);
+const flagG=mk('g',{},W);mk('line',{x1:0,y1:0,x2:0,y2:-110,stroke:'#E8EDF8','stroke-width':6,'stroke-linecap':'round'},flagG);
+const flag=mk('path',{d:'',fill:'#22E39B'},flagG);
+const head=mk('circle',{r:16,fill:'#fff',filter:'url(#gl)'},W);
+
+/* ========== line timing ========== */
+const KEYS=[[5.6,0]];
+MS.forEach((m,i)=>{ if(i===8){KEYS.push([PEAK_T,SL[0][1]],[COL_S,SL[0][1]],[COL_E,SL[1][1]],[REB,SL[2][0]]);} KEYS.push([m[4],m.L]); });
+function lenAt(t){ if(t<=KEYS[0][0])return 0;
+  for(let i=1;i<KEYS.length;i++){const [ta,la]=KEYS[i-1],[tb,lb]=KEYS[i]; if(t<=tb){const p=(t-ta)/(tb-ta); return lerp(la,lb, ta===COL_S?eIn(p):eIO(p));}}
+  return TOTAL;}
+const headAt=t=>ptAt(lenAt(t));
+
+/* ========== camera ========== */
+const VW=972,VH=830;
+function followScale(t){ // 1 normal, wider during disruption
+  const out=eIO(prog(t,27.4,28.4)), back=eIO(prog(t,32.4,33.8)); return lerp(1.0, .66, out*(1-back)) * lerp(1.12,1,eOut(prog(t,3.5,6)));}
+function cam(t){
+  let sx=0,sy=0,n=14; for(let k=0;k<n;k++){const [x,y]=headAt(t-k*0.05);sx+=x;sy+=y;} sx/=n;sy/=n;
+  const s=followScale(t); const ax=.40, ay=.52;
+  let tx=VW*ax - sx*s, ty=VH*ay - sy*s;
+  // full reveal
+  const fs=Math.min((VW-60)/2620,(VH-120)/1560); const ftx=(VW-2620*fs)/2-40*fs, fty=(VH-1560*fs)/2-40*fs+30;
+  const r=eIO(prog(t,46.6,48.6));
+  return {s:lerp(s,fs,r),tx:lerp(tx,ftx,r),ty:lerp(ty,fty,r),r};
+}
+
+/* ========== outro ring ========== */
+const ring=$('ring'); const RC={x:540,y:478+415}, RR=212;
+const ringBg=mk('circle',{cx:RC.x,cy:RC.y,r:RR,fill:'none',stroke:'rgba(217,222,232,.18)','stroke-width':4},ring);
+const ringC=mk('circle',{cx:RC.x,cy:RC.y,r:RR,fill:'none',stroke:'#D9DEE8','stroke-width':6,'stroke-linecap':'round',
+  'stroke-dasharray':`${2*Math.PI*RR} ${2*Math.PI*RR}`,transform:`rotate(-90 ${RC.x} ${RC.y})`},ring);
+
+/* ========== render ========== */
+window.render=function(t){
+  // sky
+  stars.forEach(s=>{const y=((s.y - t*s.v)%1920+1920)%1920; s.el.setAttribute('cx',s.x);s.el.setAttribute('cy',y);
+    s.el.setAttribute('r',s.r);s.el.setAttribute('opacity',(.25+.55*(.5+.5*Math.sin(s.p+t*s.s*2))).toFixed(3));});
+  // header
+  $('brandRow').style.opacity=eOut(prog(t,0,.6))*(1-eIn(prog(t,49.0,49.6)));
+  HEADS.forEach((h,i)=>{const el=$('hd'+i);const a=i===0?1:eOut(prog(t,h.a,h.a+.45)), o=eIn(prog(t,h.b-.35,h.b));
+    const v=a*(1-o); el.style.opacity=v; el.style.transform=`translateY(${(1-a)*28-o*18}px)`;});
+  if(t<.01){$('hd0').style.opacity=1;}
+  // viewport in/out
+  const vin=eOut(prog(t,1.4,2.6)), vout=eIn(prog(t,50.2,51.2));
+  $('vp').style.opacity=vin*(1-vout); $('vp').style.transform=`translateY(${(1-vin)*60}px) scale(${1-vout*.04})`;
+  // camera
+  const c=cam(t);
+  // impact shake
+  const sh=prog(t,COL_E-.02,COL_E+.9), amp=sh>0&&sh<1?(1-sh)*22*Math.sin(sh*55):0;
+  // morph into ring
+  const m=eIO(prog(t,49.3,50.7)); const ms=c.s*(1-.92*m);
+  const cxw=VW/2, cyw=VH/2; const tx=lerp(c.tx,cxw-(cxw-c.tx)*(1-.92*m),1), ty=cyw-(cyw-c.ty)*(1-.92*m);
+  W.style.transform=`translate(${tx+amp}px,${ty+amp*.5}px) scale(${ms})`;
+  W.style.opacity=1-eIn(prog(t,49.6,50.7));
+  W.style.transform=`translate(${(m>0?tx:c.tx)+amp}px,${(m>0?ty:c.ty)+amp*.5}px) scale(${m>0?ms:c.s})`;
+  // grid fade in
+  grid.setAttribute('opacity',eOut(prog(t,2.2,3.8)));
+  zoneEls.forEach((z,i)=>{const act=[[5.6,16.2],[16.2,27.6],[27.6,33.4],[33.4,99]][i];const on=t>=act[0]&&t<act[1];
+    z.g.setAttribute('opacity',eOut(prog(t,2.6+i*.15,3.6+i*.15))); z.t.setAttribute('fill',on?['#8FB6FF','#C4B5FD','#FF8A96','#7FE6FF'][i]:'#5D6C94');});
+  // line
+  const L=lenAt(t); [line,lineGlow].forEach(p=>p.setAttribute('stroke-dashoffset',TOTAL-L));
+  const [hx,hy]=ptAt(L); head.setAttribute('cx',hx);head.setAttribute('cy',hy);
+  head.setAttribute('opacity',t<5.4?eOut(prog(t,4.4,5.4)):(1-eIn(prog(t,45,45.6))));
+  head.setAttribute('fill',t>COL_S&&t<REB?'#FFD0D5':'#FFFFFF');
+  acr.setAttribute('width',hx);
+  // milestones
+  msEls.forEach((e,i)=>{const tt=MS[i][4];
+    const p=prog(t,tt-.05,tt+.35); e.g.setAttribute('opacity',p>0?1:0); e.dot.setAttribute('r',(14*(p>0?eBack(p):0)).toFixed(2));
+    const r=prog(t,tt,tt+.9); e.ring.setAttribute('r',14+r*40); e.ring.setAttribute('opacity',r>0&&r<1?(1-r):0);
+    const cp=prog(t,tt+.05,tt+.5); const hide=eIn(prog(t,46.6,47.4));
+    const sc=cp>0?eBack(cp):0; e.cg.setAttribute('transform',`translate(${e.x} ${e.y})`);
+    e.inner.setAttribute('transform',`translate(${e.left?-46:46} 0) scale(${sc*(1-hide*.3)}) translate(${e.left?46:-46} 0)`);
+    const nxt = i===7||i===12 ? null : MS[i+2] && MS[i+2][4]; let old = nxt ? eIn(prog(t,nxt,nxt+.4)) : 0;
+    if(i<8) old=Math.max(old,eIn(prog(t,27.3,27.7)));
+    e.cg.setAttribute('opacity',(cp>0?Math.min(1,cp*2.5):0)*(1-hide)*(1-old));
+    e.ck.setAttribute('transform',`translate(${(e.left?-440-46:46)+52} 0) scale(${1+.25*Math.sin(Math.PI*prog(t,tt+.3,tt+.65))})`);
+    e.ckp.setAttribute('stroke-dashoffset',30*(1-eOut(prog(t,tt+.3,tt+.6))));
+  });
+  // peak
+  const pk=prog(t,PEAK_T-.05,PEAK_T+.4); peakG.setAttribute('opacity',pk>0?1:0); pkD.setAttribute('r',20*(pk>0?eBack(pk):0));
+  [pkH1,pkH2].forEach((h,k)=>{const q=((t-PEAK_T-k*.45)%0.9+0.9)%0.9/0.9; const on=t>PEAK_T+k*.45&&t<28.3; h.setAttribute('r',20+q*60);h.setAttribute('opacity',on?(1-q)*.9:0);});
+  // disruption
+  const al=prog(t,27.6,27.9), alOut=eIn(prog(t,32.6,33.2)); const blink=t<29.6?(Math.floor((t-27.6)*5)%2?0.55:1):1;
+  $('alert').style.opacity=(al>0?1:0)*blink*(1-alOut); $('alert').style.transform=`translateX(-50%) scale(${al>0?eBack(al):.6})`;
+  const rf=t>27.6&&t<33.4 ? (.35+.25*Math.sin((t-27.6)*7.5)) * (1-eIn(prog(t,32.4,33.4))) : 0;
+  $('redFlash').style.opacity=Math.max(rf, t>COL_E? (1-prog(t,COL_E,COL_E+.5))*1:0);
+  grid.style.filter = (t>27.6&&t<33.4)?`hue-rotate(${150*(1-prog(t,32.4,33.4))}deg) saturate(2)`:'none';
+  const dp=prog(t,COL_E+.1,COL_E+.5); dipG.setAttribute('opacity',(dp>0?1:0)*(1-eIn(prog(t,46.6,47.2))));
+  dipG.setAttribute('transform',`translate(${DPX} ${DPY}) scale(${dp>0?eBack(dp):0})`);
+  // particles
+  parts.forEach(p=>{const age=t-p.b; if(age<0||age>1.3||t>47){p.el.setAttribute('r',0);return;}
+    const [bx,by]=headAt(p.b); const k=age; p.el.setAttribute('cx',bx+Math.cos(p.a)*p.v*k);
+    p.el.setAttribute('cy',by+Math.sin(p.a)*p.v*k+40*k*k); p.el.setAttribute('r',p.r*(1-age/1.3));p.el.setAttribute('opacity',1-age/1.3);});
+  // flag
+  const fl=prog(t,45.0,45.6); flagG.setAttribute('opacity',fl>0?1:0);
+  flagG.setAttribute('transform',`translate(${FX} ${FY}) scale(${fl>0?eBack(fl)*1.0:0})`);
+  const w=Math.sin(t*5)*6; flag.setAttribute('d',`M3 -110 Q35 ${-104+w} 70 -92 Q35 ${-80+w} 3 -74 Z`);
+  // HUD
+  const val=t<5.6?0:cl((BASE-30-hy)/(BASE-30-TOPY)*100,0,100);
+  $('hudV').textContent=Math.round(val); const hc=t<PEAK_T-.2?'#8FB6FF':t<27.6?'#F5B942':t<REB+.5?'#FF4D5E':'#3FD5FF';
+  const hcf=t>44.8?'#22E39B':hc; $('hudV').style.color=hcf; $('hudFill').style.width=val+'%'; $('hudFill').style.background=hcf;
+  const hudIn=eOut(prog(t,3.0,3.8)), hudOut=eIn(prog(t,46.6,47.2));
+  $('hud').style.opacity=hudIn*(1-hudOut); $('hud').style.transform=`translateY(${(1-hudIn)*-20}px)`;
+  const ph = t<16.2?['ASAS DIGITAL','#8FB6FF']:t<27.6?['SKALA & CLOUD','#C4B5FD']:t<REB?['DISRUPSI AI','#FF8A96']:['AI ENGINEERING','#7FE6FF'];
+  $('phaseChip').textContent=ph[0]; $('phaseChip').style.color=ph[1]; $('phaseChip').style.opacity=hudIn*(1-hudOut);
+  // ring + logo
+  const rd=eIO(prog(t,49.6,50.9)); ringC.setAttribute('stroke-dashoffset',2*Math.PI*RR*(1-rd));
+  const up=eIO(prog(t,51.6,52.8)); const ry=lerp(RC.y,640,up), rs=lerp(1,.74,up);
+  ring.style.transform=`translate(0px,${ry-RC.y}px)`; ring.style.transformOrigin=`${RC.x}px ${RC.y}px`;
+  ring.style.transform=`translate(0px,${ry-RC.y}px) scale(${rs})`;
+  ringBg.setAttribute('opacity',rd>0?1:0); ring.style.opacity=(rd>0?1:0)*(1-eIn(prog(t,51.0,51.6)));
+  const lg2=prog(t,50.6,51.3); const lw=$('logoWrap'); const size=420*rs;
+  lw.style.width=lw.style.height=size+'px'; lw.style.left=(540-size/2)+'px'; lw.style.top=(ry-size/2)+'px';
+  lw.style.opacity=eOut(lg2); lw.style.transform=`scale(${lg2>0?lerp(.6,1,eBack(lg2)):.6})`;
+  const glow=.5+.5*Math.sin(t*2.2); lw.style.boxShadow=`0 0 ${70+30*glow}px rgba(168,85,247,${.5+.25*glow}),0 0 30px rgba(63,213,255,.35)`;
+  [['oa',52.6],['ob',53.2],['oc',54.6],['cta',55.6]].forEach(([id,a])=>{const p=eOut(prog(t,a,a+.6));$(id).style.opacity=p;
+    $(id).style.transform=`translateY(${(1-p)*30}px) scale(${id==='cta'?(p>0?lerp(.85,1,eBack(prog(t,a,a+.6))):.85)*(1+.025*Math.sin(Math.max(0,t-56.4)*4)):1})`;});
+};
+window.DURATION=60;
+window.EVENTS={ms:MS.map(m=>m[4]),peak:PEAK_T,alert:27.6,colS:COL_S,colE:COL_E,reb:REB,flag:45.0,ring:49.6,logo:50.6,cta:55.6};
+const q=new URLSearchParams(location.search); render(q.has('t')?parseFloat(q.get('t')):0);
+</script>
+</body>
+</html>
