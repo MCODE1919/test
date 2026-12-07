@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Perjalanan Seorang Developer — m-codestudio</title>
+<style>
+  :root{
+    --bg1:#081329; --bg2:#0E2250; --ink:#F3F6FC; --mute:#8FA3C7; --line:rgba(160,185,230,.14);
+    --blue:#3B82F6; --cyan:#22D3EE; --green:#10B981; --gold:#F5B942; --coral:#F26B5B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg1)}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative}
+  #stage{position:absolute;inset:0;overflow:hidden;
+    background:radial-gradient(1200px 900px at 80% 10%,#16336f 0%,transparent 60%),
+               radial-gradient(900px 900px at 0% 100%,#0d2a5c 0%,transparent 60%),
+               linear-gradient(180deg,var(--bg1),var(--bg2));}
+  #dots{position:absolute;inset:0;opacity:.35;
+    background-image:radial-gradient(rgba(140,170,230,.35) 1.5px,transparent 1.6px);background-size:36px 36px;}
+  /* header */
+  #header{position:absolute;left:0;right:0;top:186px;text-align:center}
+  #brand{display:inline-flex;align-items:center;gap:14px;padding:10px 22px 10px 12px;border-radius:999px;
+    background:rgba(59,130,246,.12);border:1px solid rgba(96,150,255,.35);font-weight:700;font-size:26px;letter-spacing:.06em}
+  .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;letter-spacing:-.02em}
+  #t1{font-size:50px;font-weight:300;margin-top:26px;color:#DCE6F7;letter-spacing:.01em}
+  #t2{font-family:"Inter Display","Inter",sans-serif;font-size:118px;font-weight:800;line-height:1.02;letter-spacing:-.03em;
+    background:linear-gradient(90deg,#fff 0%,#9cc2ff 45%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #sub{font-size:30px;color:var(--mute);margin-top:12px}
+  /* chart card */
+  #card{position:absolute;left:54px;top:540px;width:972px;height:470px;border-radius:28px;
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(150,180,240,.18);
+    box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  #chart{position:absolute;left:0;top:0}
+  /* panel */
+  #panelWrap{position:absolute;left:54px;top:1036px;width:972px;height:290px}
+  .panel{position:absolute;inset:0;opacity:0}
+  .ph{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .tag{font-size:22px;font-weight:700;letter-spacing:.14em;padding:8px 16px;border-radius:10px}
+  .phTitle{font-size:22px;color:var(--mute);letter-spacing:.06em;font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:12px}
+  .item{display:flex;align-items:center;gap:16px;height:44px;font-size:29px;font-weight:600;color:#7f8fb0}
+  .box{width:36px;height:36px;border-radius:10px;border:2.5px solid rgba(143,163,199,.55);position:relative;flex:none}
+  .box .fill{position:absolute;inset:-2.5px;border-radius:10px;background:var(--green);transform:scale(0)}
+  .box svg{position:absolute;inset:3px;width:26px;height:26px}
+  .box svg path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+  .item.gold .box .fill{background:var(--gold)}
+  /* special panels */
+  .big{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;border-radius:26px}
+  #pPeak .big{background:linear-gradient(180deg,rgba(245,185,66,.16),rgba(245,185,66,.05));border:1.5px solid rgba(245,185,66,.55)}
+  #pVibe .big{background:linear-gradient(180deg,rgba(242,107,91,.16),rgba(242,107,91,.05));border:1.5px solid rgba(242,107,91,.5)}
+  #pTop .big{background:linear-gradient(180deg,rgba(34,211,238,.16),rgba(34,211,238,.04));border:1.5px solid rgba(34,211,238,.5)}
+  .bigK{font-size:24px;letter-spacing:.16em;font-weight:700}
+  .bigT{font-size:50px;font-weight:800;letter-spacing:-.02em;margin-top:10px;line-height:1.08}
+  .bigS{font-size:28px;color:#c3cfe6;margin-top:12px}
+  .chips{display:flex;gap:14px;margin-top:20px}
+  .chip{font-size:25px;font-weight:600;padding:10px 20px;border-radius:999px;background:rgba(242,107,91,.14);border:1px solid rgba(242,107,91,.5)}
+  /* outro */
+  #outro{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,rgba(8,19,41,.985),rgba(10,26,60,.995));text-align:center;padding-bottom:260px}
+  #o1{font-size:40px;color:#c9d6ef;font-weight:400}
+  #o2{font-family:"Inter Display","Inter",sans-serif;font-size:92px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:16px}
+  #o2 span{background:linear-gradient(90deg,#9cc2ff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  #o3{font-size:40px;margin-top:60px;font-weight:600}
+  #o4{font-size:30px;color:var(--mute);margin-top:12px}
+  #oBrand{margin-top:90px;display:flex;align-items:center;gap:22px}
+  #oBrand .mark{width:84px;height:84px;border-radius:22px;font-size:38px}
+  #oBrand .nm{font-size:56px;font-weight:800;letter-spacing:-.01em}
+  #oBrand .tl{font-size:24px;color:var(--mute);letter-spacing:.12em;margin-top:4px}
+  #oLine{width:0;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));margin-top:40px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="dots"></div>
+
+  <div id="header">
+    <div id="brand"><div class="mark">&lt;/&gt;</div>M-CODESTUDIO</div>
+    <div id="t1">Perjalanan Seorang</div>
+    <div id="t2">Developer</div>
+    <div id="sub">Dari asas kod, jatuh ke era AI — dan naik semula.</div>
+  </div>
+
+  <div id="card"><svg id="chart" width="972" height="470" viewBox="0 0 972 470"></svg></div>
+
+  <div id="panelWrap">
+    <div class="panel" id="p1"></div>
+    <div class="panel" id="p2"></div>
+    <div class="panel" id="pPeak"><div class="big">
+      <div class="bigK" style="color:var(--gold)">PENCAPAIAN DIBUKA</div>
+      <div class="bigT">Akhirnya… Saya Seorang Developer</div>
+      <div class="bigS">(yang sentiasa belajar)</div></div></div>
+    <div class="panel" id="pVibe"><div class="big">
+      <div class="bigK" style="color:var(--coral)">TIBA-TIBA…</div>
+      <div class="bigT">Era Vibe Coding</div>
+      <div class="chips"><div class="chip">AI Chatbot</div><div class="chip">AI Code Assistant</div><div class="chip">Auto-Jana Kod</div></div>
+      <div class="bigS">Skill lama sahaja sudah tidak cukup.</div></div></div>
+    <div class="panel" id="p3"></div>
+    <div class="panel" id="pTop"><div class="big">
+      <div class="bigK" style="color:var(--cyan)">PUNCAK BAHARU</div>
+      <div class="bigT">AI Engineer</div>
+      <div class="bigS">Bukan pengakhiran, tetapi permulaan baharu.</div></div></div>
+  </div>
+
+  <div id="outro">
+    <div id="o1">Satu perkara yang tak pernah berubah:</div>
+    <div id="o2">Developer tak pernah<br><span>berhenti belajar.</span></div>
+    <div id="o3">Anda di tahap mana sekarang?</div>
+    <div id="o4">Kongsikan di ruangan komen</div>
+    <div id="oLine"></div>
+    <div id="oBrand"><div class="mark">&lt;/&gt;</div><div style="text-align:left"><div class="nm">m-codestudio</div><div class="tl">BINA · BELAJAR · NAIK TAHAP</div></div></div>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const PHASES = [
+  {id:'p1', tag:'FASA 1', title:'ASAS PENGATURCARAAN', color:'#3B82F6',
+   items:['Logik & Matematik','Linux & Terminal','Python','Struktur Data','HTML & CSS','JavaScript']},
+  {id:'p2', tag:'FASA 2', title:'KERJAYA DEVELOPER', color:'#8B5CF6',
+   items:['Git & GitHub','TypeScript','React','Node.js','PostgreSQL','REST API','Docker','CI/CD','AWS Cloud','Kubernetes']},
+  {id:'p3', tag:'FASA 3', title:'AI ENGINEERING', color:'#22D3EE',
+   items:['Prompt Engineering','Context Engineering','RAG','MCP & Tool Use','AI Evals','Agentic AI','Harness Engineering']},
+];
+// times (s) each item gets ticked
+const T1 = [6.0,7.3,8.6,9.9,11.2,12.5];
+const T2 = [14.6,15.6,16.6,17.6,18.6,19.6,20.6,21.6,22.6,23.6];
+const T3 = [35.0,36.9,38.8,40.7,42.6,44.5,46.4];
+const PEAK_T = 25.0, DROP_S = 29.0, DROP_E = 30.6;
+
+/* ===================== BUILD PANELS ===================== */
+const CHECK = '<svg viewBox="0 0 26 26"><path d="M6 13.5l4.6 4.6L20 8.6"/></svg>';
+PHASES.forEach(p=>{
+  const el = document.getElementById(p.id);
+  el.innerHTML = `<div class="ph"><div class="tag" style="background:${p.color}26;color:${p.color};border:1px solid ${p.color}80">${p.tag}</div>
+    <div class="phTitle">${p.title}</div></div><div class="grid">${
+    p.items.map((s,i)=>`<div class="item${s==='Harness Engineering'?' gold':''}" id="${p.id}i${i}"><div class="box"><div class="fill"></div>${CHECK}</div><span>${s}</span></div>`).join('')}</div>`;
+});
+
+/* ===================== CHART ===================== */
+const svg = document.getElementById('chart'); const NS='http://www.w3.org/2000/svg';
+const mk=(tag,attrs,parent=svg)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;};
+const PX0=110, PX1=930, PY0=400, PY1=42;           // plot box (y0 bottom)
+const X=u=>PX0+u*(PX1-PX0), Y=v=>PY0-v*(PY0-PY1);
+
+const defs = mk('defs',{});
+const lg = mk('linearGradient',{id:'lineG',x1:0,y1:0,x2:1,y2:0},defs);
+[['0','#3B82F6'],['.3','#8B5CF6'],['.43','#F5B942'],['.52','#F26B5B'],['.66','#22D3EE'],['1','#10B981']]
+  .forEach(([o,c])=>mk('stop',{offset:o,'stop-color':c},lg));
+const gf = mk('filter',{id:'glow',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs);
+mk('feGaussianBlur',{stdDeviation:7,result:'b'},gf);
+const fm = mk('feMerge',{},gf); mk('feMergeNode',{in:'b'},fm); mk('feMergeNode',{in:'SourceGraphic'},fm);
+
+// grid
+const gridG = mk('g',{});
+for(let i=0;i<=4;i++){ mk('line',{x1:PX0,x2:PX1,y1:Y(i/4),y2:Y(i/4),stroke:'rgba(160,185,230,.12)','stroke-width':1.5},gridG); }
+// axes
+const axY = mk('line',{x1:PX0,y1:PY0,x2:PX0,y2:PY1-14,stroke:'#AFC2E6','stroke-width':3,'stroke-linecap':'round'});
+const axX = mk('line',{x1:PX0,y1:PY0,x2:PX1+14,y2:PY0,stroke:'#AFC2E6','stroke-width':3,'stroke-linecap':'round'});
+const yLab = mk('text',{x:0,y:0,fill:'#8FA3C7','font-size':22,'font-weight':600,'letter-spacing':'2',
+  transform:`translate(62 ${(PY0+PY1)/2}) rotate(-90)`,'text-anchor':'middle'}); yLab.textContent='TAHAP KEMAHIRAN';
+const STAGES=[['Belajar',.10],['Kerja',.27],['Senior',.42],['Era AI',.60],['AI Engineer',.86]];
+const stageEls = STAGES.map(([s,u])=>{const t=mk('text',{x:X(u),y:PY0+46,'text-anchor':'middle','font-size':23,'font-weight':600,fill:'#6f80a3'});t.textContent=s;return t;});
+
+// curve: cubic beziers in normalized coords
+const SEGS=[
+  [[.02,.03],[.24,.03],[.30,.90],[.42,.90]],
+  [[.42,.90],[.50,.90],[.47,.07],[.555,.07]],
+  [[.555,.07],[.64,.07],[.61,.94],[.95,.96]],
+];
+const bez=(p,t)=>{const m=1-t;return [m*m*m*p[0][0]+3*m*m*t*p[1][0]+3*m*t*t*p[2][0]+t*t*t*p[3][0], m*m*m*p[0][1]+3*m*m*t*p[1][1]+3*m*t*t*p[2][1]+t*t*t*p[3][1]];};
+const pts=[]; const segStartIdx=[];
+SEGS.forEach((s,si)=>{segStartIdx.push(pts.length); for(let i=(si?1:0);i<=400;i++){const [u,v]=bez(s,i/400); pts.push([X(u),Y(v)]);}});
+segStartIdx.push(pts.length-1);
+const cum=[0]; for(let i=1;i<pts.length;i++){cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));}
+const TOTAL=cum[cum.length-1];
+const segL=[0,1,2].map(k=>[cum[segStartIdx[k]],cum[segStartIdx[k+1]]]);
+const ptAt=L=>{let lo=0,hi=cum.length-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<L)lo=m+1;else hi=m;}return pts[Math.max(0,lo)];};
+const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+
+const areaG = mk('path',{d:d+` L${pts[pts.length-1][0]} ${PY0} L${pts[0][0]} ${PY0} Z`,fill:'url(#lineG)',opacity:0});
+const glowLine = mk('path',{d,fill:'none',stroke:'url(#lineG)','stroke-width':12,'stroke-linecap':'round',opacity:.35,filter:'url(#glow)'});
+const line = mk('path',{d,fill:'none',stroke:'url(#lineG)','stroke-width':6,'stroke-linecap':'round'});
+[line,glowLine].forEach(p=>{p.setAttribute('stroke-dasharray',TOTAL+' '+TOTAL);});
+// clip for area reveal
+const cp = mk('clipPath',{id:'areaClip'},defs); const cpr = mk('rect',{x:0,y:0,width:0,height:470},cp);
+areaG.setAttribute('clip-path','url(#areaClip)');
+
+// milestone dots: positions by arc length
+const lerp=(a,b,t)=>a+(b-a)*t;
+const L1 = T1.concat(T2).map((_,i,arr)=>lerp(segL[0][0],segL[0][1], .04 + .90*(i/(arr.length-1)) ));
+const L3 = T3.map((_,i)=>lerp(segL[2][0],segL[2][1], .14 + .86*(i/(T3.length-1)) ));
+const dotG = mk('g',{});
+const mkDot=(L,color)=>{const [x,y]=ptAt(L);const g=mk('g',{transform:`translate(${x} ${y})`},dotG);
+  const ring=mk('circle',{r:9,fill:'none',stroke:color,'stroke-width':3,opacity:0},g);
+  const c=mk('circle',{r:9,fill:'#0B1834',stroke:color,'stroke-width':3.5},g); g.setAttribute('opacity',0);return {g,c,ring};};
+const dots1 = L1.map((L,i)=>mkDot(L, i<6?'#3B82F6':'#8B5CF6'));
+const dots3 = L3.map((L,i)=>mkDot(L, i===6?'#F5B942':'#22D3EE'));
+// peak star + label
+const [pkx,pky]=ptAt(segL[0][1]);
+const peakG = mk('g',{opacity:0});
+const pkR = mk('circle',{cx:pkx,cy:pky,r:14,fill:'#F5B942'},peakG);
+const pkHalo = mk('circle',{cx:pkx,cy:pky,r:14,fill:'none',stroke:'#F5B942','stroke-width':3},peakG);
+const pkBox = mk('g',{},peakG);
+mk('rect',{x:pkx-240,y:pky+4,width:170,height:44,rx:12,fill:'rgba(245,185,66,.16)',stroke:'#F5B942','stroke-width':1.5},pkBox);
+const pkT = mk('text',{x:pkx-155,y:pky+33,'text-anchor':'middle',fill:'#F5B942','font-size':21,'font-weight':700},pkBox); pkT.textContent='✓ DEVELOPER';
+// vibe dip label
+const [vbx,vby]=ptAt(segL[1][1]);
+const vibeG = mk('g',{opacity:0});
+mk('rect',{x:vbx+30,y:vby-50,width:180,height:44,rx:12,fill:'rgba(242,107,91,.16)',stroke:'#F26B5B','stroke-width':1.5},vibeG);
+const vbT=mk('text',{x:vbx+120,y:vby-21,'text-anchor':'middle',fill:'#F26B5B','font-size':21,'font-weight':700},vibeG); vbT.textContent='VIBE CODING';
+// summit flag
+const [fx,fy]=ptAt(TOTAL);
+const flagG = mk('g',{transform:`translate(${fx} ${fy})`,opacity:0});
+mk('line',{x1:0,y1:0,x2:0,y2:-58,stroke:'#E6EDF9','stroke-width':4,'stroke-linecap':'round'},flagG);
+const flag = mk('path',{d:'M2 -58 L40 -47 L2 -36 Z',fill:'#F5B942'},flagG);
+// head dot
+const head = mk('circle',{r:10,fill:'#fff',filter:'url(#glow)',opacity:0});
+
+/* ===================== HELPERS ===================== */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,b)=>cl((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3), eIn=x=>x*x*x, eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const $=id=>document.getElementById(id);
+
+// line length as a function of time
+const KEYS=[[5.0,0]].concat(T1.concat(T2).map((t,i)=>[t,L1[i]]),[[PEAK_T,segL[0][1]],[DROP_S,segL[0][1]],[DROP_E,segL[1][1]],[33.8,segL[2][0]]],T3.map((t,i)=>[t,L3[i]]));
+function lenAt(t){
+  if(t<=KEYS[0][0])return 0;
+  for(let i=1;i<KEYS.length;i++){const [ta,la]=KEYS[i-1],[tb,lb]=KEYS[i]; if(t<=tb){let p=(t-ta)/(tb-ta);
+    p = (ta===DROP_S)? eIn(p) : eIO(p); return lerp(la,lb,p);} }
+  return TOTAL;
+}
+function panelVis(id,a,b,dir=1){ // fade+slide in at a, out at b
+  const el=$(id); const i=eOut(prog(currentT,a,a+.5)), o=eIn(prog(currentT,b-.4,b));
+  const v=i*(1-o); el.style.opacity=v; el.style.transform=`translateY(${(1-i)*40*dir - o*30}px)`; return v;
+}
+function tickItem(pid,idx,tt,appear){
+  const el=$(pid+'i'+idx); const a=eOut(prog(currentT,appear,appear+.35));
+  el.style.opacity=a; el.style.transform=`translateX(${(1-a)*-24}px)`;
+  const p=prog(currentT,tt,tt+.32), s=p<=0?0:eBack(p);
+  el.querySelector('.fill').style.transform=`scale(${s})`;
+  el.querySelector('path').style.strokeDashoffset = 30*(1-eOut(prog(currentT,tt+.08,tt+.38)));
+  const done=p>0; el.style.color = done?(el.classList.contains('gold')?'#F5B942':'#F3F6FC'):'#7f8fb0';
+  const pop=1+0.08*Math.sin(Math.PI*prog(currentT,tt,tt+.3)); el.querySelector('.box').style.transform=`scale(${pop})`;
+}
+function dotPop(dot,tt){
+  const p=prog(currentT,tt-.05,tt+.3); dot.g.setAttribute('opacity',p>0?1:0);
+  dot.c.setAttribute('r',(p>0?9*eBack(p):0).toFixed(2));
+  const r=prog(currentT,tt,tt+.7); dot.ring.setAttribute('r',9+r*22); dot.ring.setAttribute('opacity',r>0&&r<1?(1-r)*.9:0);
+  if(p>=1) dot.c.setAttribute('fill', dot.c.getAttribute('stroke'));
+  else dot.c.setAttribute('fill','#0B1834');
+}
+
+/* ===================== RENDER ===================== */
+let currentT=0;
+window.render=function(t){
+  currentT=t;
+  // header
+  const h=eOut(prog(t,0,.9)); $('t2').style.transform=`scale(${1.06-.06*h})`;
+  $('brand').style.opacity=eOut(prog(t,.2,1)); $('sub').style.opacity=eOut(prog(t,.5,1.4));
+  $('t1').style.opacity=.75+.25*h;
+  // card in
+  const c=eOut(prog(t,1.8,2.8)); $('card').style.opacity=c; $('card').style.transform=`translateY(${(1-c)*50}px)`;
+  // axes draw
+  const ax=eOut(prog(t,2.6,4.2));
+  axY.setAttribute('y1',PY0); axY.setAttribute('y2',PY0-(PY0-PY1+14)*ax); axX.setAttribute('x2',PX0+(PX1+14-PX0)*ax);
+  gridG.setAttribute('opacity',eOut(prog(t,3.4,4.6))); yLab.setAttribute('opacity',eOut(prog(t,3.6,4.6)));
+  // stages
+  const act = t<5?-1: t<13.6?0: t<19.6?1: t<29?2: t<33.8?3:4;
+  stageEls.forEach((e,i)=>{e.setAttribute('opacity',eOut(prog(t,3.8+i*.12,4.6+i*.12)));
+    const on=i===act; e.setAttribute('fill', on?(i===4?'#22D3EE':i===3?'#F26B5B':'#ffffff'):'#6f80a3'); e.setAttribute('font-weight',on?800:600);});
+  // line
+  const L=lenAt(t);
+  // shake on impact
+  const sh=prog(t,DROP_E-.05,DROP_E+.6); const amp= sh>0&&sh<1 ? (1-sh)*9*Math.sin(sh*48):0;
+  svg.style.transform=`translate(${amp}px,${amp*.6}px)`;
+  [line,glowLine].forEach(p=>p.setAttribute('stroke-dashoffset',TOTAL-L));
+  const [hx,hy]=ptAt(Math.max(L,0.01)); head.setAttribute('cx',hx);head.setAttribute('cy',hy);
+  head.setAttribute('opacity', (t>5&&t<47.2)?1:eOut(1-prog(t,47.2,47.8))*(t>5?1:0));
+  cpr.setAttribute('width',hx); areaG.setAttribute('opacity',.10*eOut(prog(t,5,6)));
+  // dots
+  T1.concat(T2).forEach((tt,i)=>dotPop(dots1[i],tt));
+  T3.forEach((tt,i)=>dotPop(dots3[i],tt));
+  // peak
+  const pk=prog(t,PEAK_T-.05,PEAK_T+.5); peakG.setAttribute('opacity',pk>0?eOut(pk):0);
+  pkR.setAttribute('r',14*eBack(cl(pk))); const hl=(t-PEAK_T)%1.2; pkHalo.setAttribute('r',14+(t>PEAK_T?hl*24:0)); pkHalo.setAttribute('opacity',t>PEAK_T?(1-hl/1.2)*.8:0);
+  pkBox.setAttribute('transform',`translate(${(1-eOut(prog(t,PEAK_T+.2,PEAK_T+.7)))*20} 0)`); pkBox.setAttribute('opacity',eOut(prog(t,PEAK_T+.2,PEAK_T+.7)));
+  vibeG.setAttribute('opacity',eOut(prog(t,DROP_E,DROP_E+.5)));
+  vibeG.setAttribute('transform',`translate(0 ${(1-eBack(prog(t,DROP_E,DROP_E+.5)))*14})`);
+  // flag
+  const fl=prog(t,46.6,47.3); flagG.setAttribute('opacity',fl>0?1:0);
+  flagG.setAttribute('transform',`translate(${fx} ${fy}) scale(${fl>0?eBack(fl):0})`);
+  flag.setAttribute('d',`M2 -58 Q21 ${-55+3*Math.sin(t*5)} 40 -47 Q21 ${-39+3*Math.sin(t*5+1)} 2 -36 Z`);
+  // panels
+  panelVis('p1',4.8,13.6);   PHASES[0].items.forEach((_,i)=>tickItem('p1',i,T1[i],5.0+i*.12));
+  panelVis('p2',13.7,24.9);  PHASES[1].items.forEach((_,i)=>tickItem('p2',i,T2[i],13.9+i*.08));
+  const pv=panelVis('pPeak',25.1,29.1); $('pPeak').firstChild.style.transform=`scale(${.92+.08*eBack(prog(t,25.1,25.7))})`;
+  panelVis('pVibe',30.3,33.8); $('pVibe').firstChild.style.transform=`scale(${.92+.08*eBack(prog(t,30.3,30.9))})`;
+  panelVis('p3',33.9,47.4);  PHASES[2].items.forEach((_,i)=>tickItem('p3',i,T3[i],34.1+i*.1));
+  panelVis('pTop',47.6,52.2); $('pTop').firstChild.style.transform=`scale(${.92+.08*eBack(prog(t,47.6,48.2))})`;
+  // chips stagger
+  [...document.querySelectorAll('.chip')].forEach((ch,i)=>{const p=prog(t,30.7+i*.18,31.1+i*.18);ch.style.opacity=eOut(p);ch.style.transform=`scale(${p>0?eBack(p):0.6})`;});
+  // outro
+  const o=eOut(prog(t,52.3,53.1)); $('outro').style.opacity=o;
+  [['o1',52.8],['o2',53.3],['o3',55.0],['o4',55.4],['oBrand',56.2]].forEach(([id,a])=>{const p=eOut(prog(t,a,a+.6));$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*30}px)`;});
+  $('oLine').style.width=(320*eOut(prog(t,55.8,56.6)))+'px';
+};
+window.DURATION=60;
+window.EVENTS={ticks:T1.concat(T2,T3),peak:PEAK_T,drop:DROP_S,impact:DROP_E,summit:46.8,outro:52.3};
+render(new URLSearchParams(location.search).has('t')?parseFloat(new URLSearchParams(location.search).get('t')):0);
+</script>
+</body>
+</html>
